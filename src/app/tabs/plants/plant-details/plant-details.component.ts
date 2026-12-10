@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Plant } from '../../../models/plantduino.models';
+import { Component, Input } from '@angular/core';
+import { Sensor } from '../../../models/plantduino.models';
 
 @Component({
   selector: 'app-plant-details',
@@ -7,6 +7,5 @@ import { Plant } from '../../../models/plantduino.models';
   standalone: false,
 })
 export class PlantDetailsComponent {
-  @Input({ required: true }) plant!: Plant;
-  @Output() closed = new EventEmitter<void>();
+  @Input({ required: true }) sensors!: Sensor[];
 }

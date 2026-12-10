@@ -29,8 +29,16 @@
   </div>
   <ion-modal [isOpen]="selectedPlant !== null" (didDismiss)="selectedPlant = null">
     <ng-template>
+      <ion-header><ion-toolbar>
+        <ion-title>Plant details</ion-title>
+        <ion-buttons slot="end"><ion-button (click)="selectedPlant = null">Close</ion-button></ion-buttons>
+      </ion-toolbar></ion-header>
       @if (selectedPlant; as plant) {
-        <app-plant-details [plant]="plant" (closed)="selectedPlant = null"></app-plant-details>
+        <ion-content class="ion-padding">
+          <h1>{{ plant.name }}</h1>
+          <p>Plant ID: {{ plant.id }}</p>
+          <app-plant-details [sensors]="plant.sensors"></app-plant-details>
+        </ion-content>
       }
     </ng-template>
   </ion-modal>
