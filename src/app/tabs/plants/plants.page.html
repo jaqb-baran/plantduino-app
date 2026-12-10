@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar><ion-title>Plants</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-content">
+    <h1>Your plants</h1>
+    <p class="intro">Select a plant to see its sensors and latest readings.</p>
+    @if (loading) {
+      <div class="status" role="status"><ion-spinner></ion-spinner> Loading plants…</div>
+    } @else if (error) {
+      <div class="status" role="alert">
+        <p>Could not load plants. Please check your connection and try again.</p>
+        <ion-button fill="outline" (click)="loadPlants()">Retry</ion-button>
+      </div>
+    } @else if (!plants.length) {
+      <p class="status">No plants yet.</p>
+    } @else {
+      <div class="tile-grid">
+        @for (plant of plants; track plant.id) {
+          <button class="tile" type="button" (click)="selectedPlant = plant">
+            <ion-icon aria-hidden="true" src="assets/icons/plant.svg"></ion-icon>
+            <span class="tile-title">{{ plant.name }}</span>
+            <span class="tile-subtitle">{{ plant.sensors.length }} {{ plant.sensors.length === 1 ? 'sensor' : 'sensors' }}</span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+  <ion-modal [isOpen]="selectedPlant !== null" (didDismiss)="selectedPlant = null">
+    <ng-template>
+      @if (selectedPlant; as plant) {
+        <app-plant-details [plant]="plant" (closed)="selectedPlant = null"></app-plant-details>
+      }
+    </ng-template>
+  </ion-modal>
+</ion-content>

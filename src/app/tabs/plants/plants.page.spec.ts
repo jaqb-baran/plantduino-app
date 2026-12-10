@@ -1,0 +1,80 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterModule } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+
+import { PlantsPageModule } from './plants.module';
+import { PlantsPage } from './plants.page';
+
+describe('PlantsPage', () => {
+  let component: PlantsPage;
+  let fixture: ComponentFixture<PlantsPage>;
+  let http: HttpTestingController;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [PlantsPageModule, RouterModule.forRoot([])],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(PlantsPage);
+    component = fixture.componentInstance;
+    http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => http.verify());
+
+  it('loads plants and opens and closes their details', () => {
+    // given
+    const plant = { id: 1, name: 'Fern', sensors: [] };
+
+    // when
+    component.ionViewWillEnter();
+
+    // then
+    expect(component.loading).toBe(true);
+
+    // when
+    http.expectOne('/api/plant').flush([plant]);
+    fixture.detectChanges();
+
+    // then
+    const tile: HTMLButtonElement = fixture.nativeElement.querySelector('.tile');
+    expect(tile.textContent).toContain('Fern');
+
+    // when
+    tile.click();
+    fixture.detectChanges();
+
+    // then
+    expect(component.selectedPlant).toEqual(plant);
+    expect(fixture.nativeElement.querySelector('ion-modal').isOpen).toBe(true);
+
+    // when
+    fixture.nativeElement.querySelector('ion-modal').dispatchEvent(new CustomEvent('didDismiss'));
+
+    // then
+    expect(component.selectedPlant).toBeNull();
+  });
+
+  it('shows an error and retries, then shows the empty state', () => {
+    // given
+    component.loadPlants();
+
+    // when
+    http.expectOne('/api/plant').flush('error', { status: 500, statusText: 'Server Error' });
+    fixture.detectChanges();
+
+    // then
+    expect(fixture.nativeElement.textContent).toContain('Could not load plants');
+
+    // when
+    component.loadPlants();
+    http.expectOne('/api/plant').flush([]);
+    fixture.detectChanges();
+
+    // then
+    expect(fixture.nativeElement.textContent).toContain('No plants yet');
+  });
+});

@@ -12,9 +12,11 @@ describe('AppComponent', () => {
   });
 
   it('should create the app', () => {
+    // given
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+
+    // then
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
 });

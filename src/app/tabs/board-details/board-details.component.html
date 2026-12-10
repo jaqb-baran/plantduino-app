@@ -1,0 +1,20 @@
+@if (sensors.length) {
+  <ion-list>
+    <ion-list-header><ion-label>Sensors</ion-label></ion-list-header>
+    @for (sensor of sensors; track sensor.id) {
+      <ion-item>
+        <ion-label class="ion-text-wrap">
+          <h2>{{ sensor.sensorType }}</h2>
+          <p>{{ sensor.sensorKey }} · ID {{ sensor.id }}</p>
+          @if (sensor.latestReading; as reading) {
+            <p>Latest reading: {{ reading.value }} ({{ reading.recordedAt | date:'medium' }})</p>
+          } @else {
+            <p>No readings yet</p>
+          }
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+} @else {
+  <p class="ion-padding">No sensors assigned.</p>
+}
