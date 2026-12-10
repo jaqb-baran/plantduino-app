@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PlantsPage } from './plants.page';
 import { PlantDetailsModule } from './plant-details/plant-details.module';
+import { SensorTypeLabelPipe } from '../../pipes/sensor-type-label.pipe';
 
 import { PlantsPageRoutingModule } from './plants-routing.module';
 
@@ -13,7 +14,8 @@ import { PlantsPageRoutingModule } from './plants-routing.module';
     CommonModule,
     FormsModule,
     PlantDetailsModule,
-    PlantsPageRoutingModule
+    PlantsPageRoutingModule,
+    SensorTypeLabelPipe
   ],
   declarations: [PlantsPage]
 })

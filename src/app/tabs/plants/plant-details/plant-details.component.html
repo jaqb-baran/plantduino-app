@@ -4,7 +4,7 @@
     @for (sensor of sensors; track sensor.id) {
       <ion-item>
         <ion-label class="ion-text-wrap">
-          <h2>{{ sensor.sensorType }}</h2>
+          <h2>{{ sensor.sensorType | sensorTypeLabel }}</h2>
           <p>{{ sensor.sensorKey }} · ID {{ sensor.id }}</p>
           @if (sensor.latestReading; as reading) {
             <p>Latest reading: {{ reading.value }} ({{ reading.recordedAt | date:'medium' }})</p>

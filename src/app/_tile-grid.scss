@@ -10,7 +10,7 @@
 
 .tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 16px;
   margin-top: 24px;
 }
@@ -34,3 +34,25 @@
 .tile ion-icon { font-size: 36px; color: var(--ion-color-primary); margin-bottom: 8px; }
 .tile-title { font-weight: 600; overflow-wrap: anywhere; }
 .tile-subtitle { font-size: 0.875rem; }
+
+.tile-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 6px;
+  width: 100%;
+  margin: 4px 0 0;
+}
+.reading-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 999px;
+  background: var(--ion-color-light, rgba(var(--ion-color-primary-rgb), 0.08));
+  color: var(--ion-text-color);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.reading-pill .reading-type { color: var(--ion-color-primary); font-weight: 600; }
