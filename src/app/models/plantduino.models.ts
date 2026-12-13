@@ -21,3 +21,17 @@ export interface Board {
   deviceKey: string;
   sensors: Sensor[];
 }
+
+export interface ChartPoint {
+  recordedAt: string;
+  value: number | null;
+}
+
+export interface PlantChart {
+  plantId: number;
+  sensorType: string;
+  start: string;
+  stop: string;
+  periodMillis: number;
+  points: ChartPoint[];
+}

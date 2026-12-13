@@ -1,0 +1,43 @@
+<div class="controls">
+  <ion-select
+    label="Reading"
+    labelPlacement="floating"
+    fill="outline"
+    interface="popover"
+    [value]="selectedSensorType"
+    (ionChange)="onSensorTypeChange($event.detail.value)"
+  >
+    @for (sensorType of sensorTypes; track sensorType) {
+      <ion-select-option [value]="sensorType">{{ sensorType | sensorTypeLabel }}</ion-select-option>
+    }
+  </ion-select>
+
+  <ion-select
+    label="Time window"
+    labelPlacement="floating"
+    fill="outline"
+    interface="popover"
+    [value]="selectedWindow.durationMillis"
+    (ionChange)="onWindowChange($event.detail.value)"
+  >
+    @for (window of timeWindows; track window.durationMillis) {
+      <ion-select-option [value]="window.durationMillis">{{ window.label }}</ion-select-option>
+    }
+  </ion-select>
+</div>
+
+<div class="chart-area">
+  <canvas #chartCanvas [class.hidden]="loading || error || empty || !selectedSensorType"></canvas>
+  @if (!selectedSensorType) {
+    <p class="status">This plant has no sensors assigned.</p>
+  } @else if (loading) {
+    <p class="status" role="status"><ion-spinner></ion-spinner> Loading telemetry…</p>
+  } @else if (error) {
+    <div class="status" role="alert">
+      <p>Could not load telemetry.</p>
+      <ion-button fill="outline" size="small" (click)="load()">Retry</ion-button>
+    </div>
+  } @else if (empty) {
+    <p class="status">No readings in this time window.</p>
+  }
+</div>

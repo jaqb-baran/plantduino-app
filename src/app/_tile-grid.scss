@@ -16,7 +16,8 @@
 }
 
 .tile-wrapper { position: relative; display: flex; }
-.tile-wrapper .tile { flex: 1; padding-right: 56px; }
+.tile-wrapper .tile { flex: 1; padding-right: 56px; padding-bottom: 64px; }
+.tile-wrapper .telemetry-button { position: absolute; bottom: 14px; left: 14px; margin: 0; }
 .tile-wrapper .delete-button { position: absolute; top: 8px; right: 8px; margin: 0; }
 
 .tile {

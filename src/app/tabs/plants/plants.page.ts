@@ -13,6 +13,7 @@ import { PlantService } from '../../services/plant.service';
 export class PlantsPage implements OnDestroy {
   plants: Plant[] = [];
   selectedPlant: Plant | null = null;
+  telemetryPlant: Plant | null = null;
   addPlantOpen = false;
   loading = false;
   error = false;

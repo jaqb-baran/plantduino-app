@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Plant } from '../models/plantduino.models';
+import { Plant, PlantChart } from '../models/plantduino.models';
 
 @Injectable({ providedIn: 'root' })
 export class PlantService {
@@ -24,6 +24,12 @@ export class PlantService {
           : of(plant),
       ),
     );
+  }
+
+  chart(plantId: number, sensorType: string, startMillis: number, stopMillis: number, maxReadings: number): Observable<PlantChart> {
+    return this.http.get<PlantChart>(`${environment.apiUrl}/plant/${plantId}/chart`, {
+      params: { sensorType, start: startMillis, stop: stopMillis, maxReadings },
+    });
   }
 
   delete(plantId: number): Observable<void> {
