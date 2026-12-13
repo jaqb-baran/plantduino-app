@@ -15,6 +15,10 @@
   margin-top: 24px;
 }
 
+.tile-wrapper { position: relative; display: flex; }
+.tile-wrapper .tile { flex: 1; padding-right: 56px; }
+.tile-wrapper .delete-button { position: absolute; top: 8px; right: 8px; margin: 0; }
+
 .tile {
   display: flex;
   flex-direction: column;

@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
+import { AlertController } from '@ionic/angular';
 import { PlantsPageModule } from './plants.module';
 import { PlantsPage } from './plants.page';
 
@@ -23,7 +24,11 @@ describe('PlantsPage', () => {
     fixture.detectChanges();
   });
 
-  afterEach(() => http.verify());
+  afterEach(async () => {
+    await fixture.whenStable();
+    http.match('/api/device').forEach(request => request.flush([]));
+    http.verify();
+  });
 
   it('loads plants and opens and closes their details', () => {
     // given
@@ -83,7 +88,7 @@ describe('PlantsPage', () => {
     http.expectNone('/api/plant');
 
     // when
-    fixture.nativeElement.querySelector('ion-button[aria-label="Add plant"]').click();
+    fixture.nativeElement.querySelector('ion-header ion-buttons ion-button').click();
     fixture.detectChanges();
 
     // then
@@ -106,5 +111,30 @@ describe('PlantsPage', () => {
     // then
     expect(fixture.nativeElement.textContent).toContain('Cactus');
     expect(fixture.nativeElement.textContent).toContain('0 sensors');
+  });
+
+  it('asks for confirmation and deletes the plant', async () => {
+    // given
+    component.loadPlants();
+    http.expectOne('/api/plant').flush([{ id: 1, name: 'Fern', sensors: [] }, { id: 2, name: 'Basil', sensors: [] }]);
+    fixture.detectChanges();
+    const alertController = TestBed.inject(AlertController);
+    const createSpy = vi.spyOn(alertController, 'create').mockResolvedValue({ present: async () => undefined } as never);
+
+    // when
+    await component.confirmDelete(component.plants[0]);
+
+    // then
+    const options = createSpy.mock.calls[0][0] as { message: string; buttons: { role?: string; handler?: () => void }[] };
+    expect(options.message).toContain('Fern');
+    http.expectNone('/api/plant/1');
+
+    // when
+    options.buttons.find(button => button.role === 'destructive')?.handler?.();
+    http.expectOne({ method: 'DELETE', url: '/api/plant/1' }).flush(null);
+    fixture.detectChanges();
+
+    // then
+    expect(component.plants.map(plant => plant.name)).toEqual(['Basil']);
   });
 });

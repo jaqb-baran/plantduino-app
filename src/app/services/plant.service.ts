@@ -26,6 +26,10 @@ export class PlantService {
     );
   }
 
+  delete(plantId: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/plant/${plantId}`);
+  }
+
   mapSensor(plantId: number, sensorId: number): Observable<void> {
     return this.http.post<void>(`${environment.apiUrl}/plant/${plantId}/map-sensor/${sensorId}`, null);
   }

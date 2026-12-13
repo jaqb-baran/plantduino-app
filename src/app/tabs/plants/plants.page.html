@@ -25,18 +25,23 @@
     } @else {
       <div class="tile-grid">
         @for (plant of plants; track plant.id) {
-          <button class="tile" type="button" (click)="selectedPlant = plant">
-            <ion-icon aria-hidden="true" src="assets/icons/plant.svg"></ion-icon>
-            <span class="tile-title">{{ plant.name }}</span>
-            <span class="tile-subtitle">{{ plant.sensors.length }} {{ plant.sensors.length === 1 ? 'sensor' : 'sensors' }}</span>
-            <p class="tile-readings">
-              @for (sensor of plant.sensors; track sensor.id) {
-                @if (sensor.latestReading; as reading) {
-                  <span class="reading-pill"><span class="reading-type">{{ sensor.sensorType | sensorTypeLabel }}</span> {{ reading.value }}</span>
+          <div class="tile-wrapper">
+            <button class="tile" type="button" (click)="selectedPlant = plant">
+              <ion-icon aria-hidden="true" src="assets/icons/plant.svg"></ion-icon>
+              <span class="tile-title">{{ plant.name }}</span>
+              <span class="tile-subtitle">{{ plant.sensors.length }} {{ plant.sensors.length === 1 ? 'sensor' : 'sensors' }}</span>
+              <p class="tile-readings">
+                @for (sensor of plant.sensors; track sensor.id) {
+                  @if (sensor.latestReading; as reading) {
+                    <span class="reading-pill"><span class="reading-type">{{ sensor.sensorType | sensorTypeLabel }}</span> {{ reading.value }}</span>
+                  }
                 }
-              }
-            </p>
-          </button>
+              </p>
+            </button>
+            <ion-button class="delete-button" fill="clear" color="danger" size="small" type="button" [attr.aria-label]="'Delete ' + plant.name" (click)="confirmDelete(plant)">
+              <ion-icon slot="icon-only" aria-hidden="true" src="assets/icons/trash.svg"></ion-icon>
+            </ion-button>
+          </div>
         }
       </div>
     }
