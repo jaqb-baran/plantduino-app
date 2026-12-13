@@ -77,4 +77,34 @@ describe('PlantsPage', () => {
     // then
     expect(fixture.nativeElement.textContent).toContain('No plants yet');
   });
+
+  it('opens the add plant modal and reloads plants after creating one', () => {
+    // given
+    http.expectNone('/api/plant');
+
+    // when
+    fixture.nativeElement.querySelector('ion-button[aria-label="Add plant"]').click();
+    fixture.detectChanges();
+
+    // then
+    expect(component.addPlantOpen).toBe(true);
+
+    // when
+    component.onPlantCreated();
+
+    // then
+    expect(component.addPlantOpen).toBe(false);
+    http.expectOne('/api/plant').flush([]);
+  });
+
+  it('treats plants without a sensors field as having no sensors', () => {
+    // when
+    component.loadPlants();
+    http.expectOne('/api/plant').flush([{ id: 2, name: 'Cactus' }]);
+    fixture.detectChanges();
+
+    // then
+    expect(fixture.nativeElement.textContent).toContain('Cactus');
+    expect(fixture.nativeElement.textContent).toContain('0 sensors');
+  });
 });

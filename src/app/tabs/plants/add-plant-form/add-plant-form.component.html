@@ -1,0 +1,93 @@
+<form class="plant-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <ion-input
+      label="Name"
+      labelPlacement="floating"
+      fill="outline"
+      formControlName="name"
+      [maxlength]="nameMaxLength"
+      [counter]="true"
+      autocomplete="off"
+      aria-describedby="plant-name-error"
+    ></ion-input>
+    <div id="plant-name-error" class="field-error" role="alert">
+      @if (showError(form.controls.name, 'required')) {
+        <ion-note color="danger">Plant name is required.</ion-note>
+      } @else if (showError(form.controls.name, 'maxlength')) {
+        <ion-note color="danger">Plant name can have at most {{ nameMaxLength }} characters.</ion-note>
+      }
+    </div>
+  </div>
+
+  <h2 class="section-title">Sensors</h2>
+  <p class="hint">Optionally assign sensors. Pick a board first, then one of its sensors.</p>
+
+  @if (boardsLoading) {
+    <p class="status" role="status"><ion-spinner></ion-spinner> Loading boards…</p>
+  } @else if (boardsError) {
+    <div class="status" role="alert">
+      <ion-note color="danger">Could not load boards.</ion-note>
+      <ion-button fill="outline" size="small" (click)="loadBoards()">Retry</ion-button>
+    </div>
+  }
+
+  @for (slot of slots; track slot; let slotIndex = $index) {
+    <div class="slot">
+      <div class="slot-fields">
+        <ion-select
+          label="Board"
+          labelPlacement="floating"
+          fill="outline"
+          interface="popover"
+          placeholder="Select board"
+          [value]="slot.board?.id ?? null"
+          (ionChange)="selectBoard(slot, $event.detail.value)"
+        >
+          @for (board of boards; track board.id) {
+            <ion-select-option [value]="board.id">{{ board.deviceKey }}</ion-select-option>
+          }
+        </ion-select>
+
+        @if (slot.board) {
+          <div class="field">
+            <ion-select
+              label="Sensor"
+              labelPlacement="floating"
+              fill="outline"
+              interface="popover"
+              placeholder="Select sensor"
+              [formControl]="slot.sensorControl"
+            >
+              @for (sensor of sensorsFor(slot); track sensor.id) {
+                <ion-select-option [value]="sensor.id">{{ sensor.sensorType | sensorTypeLabel }} · {{ sensor.sensorKey }}</ion-select-option>
+              }
+            </ion-select>
+            <div class="field-error" role="alert">
+              @if (showError(slot.sensorControl, 'required')) {
+                <ion-note color="danger">Select a sensor.</ion-note>
+              } @else if (!slot.board.sensors.length) {
+                <ion-note>This board has no sensors.</ion-note>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      <ion-button fill="clear" color="danger" type="button" [attr.aria-label]="'Remove sensor ' + (slotIndex + 1)" (click)="removeSlot(slotIndex)">
+        <ion-icon slot="icon-only" aria-hidden="true" src="assets/icons/trash.svg"></ion-icon>
+      </ion-button>
+    </div>
+  }
+
+  <ion-button fill="outline" size="small" type="button" [disabled]="boardsLoading || boardsError || !boards.length" (click)="addSlot()">
+    <ion-icon slot="start" aria-hidden="true" src="assets/icons/add.svg"></ion-icon>
+    Add sensor
+  </ion-button>
+
+  @if (saveError) {
+    <p class="field-error" role="alert"><ion-note color="danger">Could not save the plant. Please try again.</ion-note></p>
+  }
+
+  <ion-button expand="block" type="submit" class="submit" [disabled]="saving">
+    @if (saving) { <ion-spinner name="dots"></ion-spinner> } @else { Save plant }
+  </ion-button>
+</form>

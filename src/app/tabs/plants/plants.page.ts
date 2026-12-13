@@ -12,6 +12,7 @@ import { PlantService } from '../../services/plant.service';
 export class PlantsPage implements OnDestroy {
   plants: Plant[] = [];
   selectedPlant: Plant | null = null;
+  addPlantOpen = false;
   loading = false;
   error = false;
   private request?: Subscription;
@@ -31,14 +32,19 @@ export class PlantsPage implements OnDestroy {
       next: plants => {
         this.plants = plants;
         this.loading = false;
-        this.changeDetector.markForCheck();
+        this.changeDetector.detectChanges();
       },
       error: () => {
         this.error = true;
         this.loading = false;
-        this.changeDetector.markForCheck();
+        this.changeDetector.detectChanges();
       },
     });
+  }
+
+  onPlantCreated(): void {
+    this.addPlantOpen = false;
+    this.loadPlants();
   }
 
   ngOnDestroy(): void {
